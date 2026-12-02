@@ -30,7 +30,7 @@ if st.context.theme.type == "dark":
         """
         <style>
             button[data-testid^="stBaseButton-primary"],
-            button[data-testid^="stBaseButton-primary"] * {color: #1A1F29 !important;}
+            button[data-testid^="stBaseButton-primary"] * {color: #1C1A27 !important;}
         </style>
         """,
         unsafe_allow_html=True,

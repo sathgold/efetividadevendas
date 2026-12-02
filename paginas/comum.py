@@ -22,7 +22,7 @@ def paleta_series():
 
 def mapa_cores_efetividade():
     """Degradê de uma cor só (da marca) para destacar a % de efetividade nas tabelas."""
-    cores = ["#262D3A", "#7B68FF"] if modo_escuro() else ["#F0F2F8", "#2C00FA"]
+    cores = ["#2A2639", "#7B68FF"] if modo_escuro() else ["#F3F1FA", "#2C00FA"]
     return LinearSegmentedColormap.from_list("sath_efetividade", cores)
 
 
