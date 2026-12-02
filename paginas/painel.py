@@ -9,7 +9,7 @@ from db import (
     listar_produtos_da_base,
 )
 from paginas.comum import adicionar_percentuais, formatos_presentes, to_excel
-from processamento import MESES_CURTOS, nome_competencia
+from processamento import MESES, nome_competencia
 
 
 def render_dashboard(base_id, nome_base, produto):
@@ -89,21 +89,30 @@ def pagina_painel():
         st.page_link("paginas/gerenciar.py", label="Gerenciar relatórios", icon="🗂️")
         return
 
+    st.title("🚀 Relatório Multi-Bases")
+
     anos = sorted({c.year for c in com_mes["competencia"]})
     ano = st.segmented_control("Ano", anos, default=anos[-1], key="painel_ano") or anos[-1]
 
-    meses = sorted({c.month for c in com_mes["competencia"] if c.year == ano})
-    mes = (
-        st.segmented_control(
-            "Mês",
-            meses,
-            default=meses[-1],
-            format_func=lambda m: MESES_CURTOS[m - 1],
-            key=f"painel_mes_{ano}",
+    if not sem_mes.empty:
+        st.caption(
+            f"⚠️ {len(sem_mes)} relatório(s) sem mês definido não aparecem aqui: "
+            + ", ".join(sem_mes["nome_da_base"])
+            + ". Ajuste em Gerenciar relatórios."
         )
-        or meses[-1]
-    )
 
+    meses = sorted({c.month for c in com_mes["competencia"] if c.year == ano})
+    rotulos = [f"📁 {MESES[m - 1]}" for m in meses]
+
+    # on_change="rerun" deixa as abas "preguiçosas": só a aba aberta consulta o banco.
+    abas_meses = st.tabs(rotulos, default=rotulos[-1], key=f"painel_mes_{ano}", on_change="rerun")
+    for aba, mes in zip(abas_meses, meses):
+        if aba.open:
+            with aba:
+                render_mes(com_mes, ano, mes)
+
+
+def render_mes(com_mes, ano, mes):
     do_mes = com_mes[com_mes["competencia"].apply(lambda c: c.year == ano and c.month == mes)]
     if len(do_mes) > 1:
         escolhido = st.selectbox(
@@ -116,14 +125,7 @@ def pagina_painel():
     else:
         base = do_mes.iloc[0]
 
-    if not sem_mes.empty:
-        st.caption(
-            f"⚠️ {len(sem_mes)} relatório(s) sem mês definido não aparecem aqui: "
-            + ", ".join(sem_mes["nome_da_base"])
-            + ". Ajuste em Gerenciar relatórios."
-        )
-
-    st.title(f"📊 {nome_competencia(base['competencia'])}")
+    st.markdown(f"### Visualizando: **{nome_competencia(base['competencia'])}**")
     if base["nome_da_base"] != nome_competencia(base["competencia"]):
         st.caption(f"Relatório: {base['nome_da_base']}")
 
@@ -132,10 +134,13 @@ def pagina_painel():
         st.info("Este relatório não tem linhas.")
         return
 
-    abas = st.tabs([f"📦 {p}" for p in produtos])
-    for aba, produto in zip(abas, produtos):
-        with aba:
-            render_dashboard(base["id"], base["nome_da_base"], produto)
+    abas_produtos = st.tabs(
+        [f"📦 {p}" for p in produtos], key=f"painel_produto_{base['id']}", on_change="rerun"
+    )
+    for aba, produto in zip(abas_produtos, produtos):
+        if aba.open:
+            with aba:
+                render_dashboard(base["id"], base["nome_da_base"], produto)
 
 
 pagina_painel()
