@@ -9,13 +9,13 @@ from db import atualizar_competencia, excluir_base, listar_bases
 from processamento import MESES, nome_competencia
 
 
-st.title("🗂️ Gerenciar relatórios")
+st.title("Gerenciador de bases")
 
 bases = listar_bases()
 
 if bases.empty:
     st.info("Nenhum relatório importado ainda.")
-    st.page_link("paginas/importar.py", label="Importar relatório", icon="📥")
+    st.page_link("paginas/importar.py", label="Importar relatório", icon=":material/upload_file:")
     st.stop()
 
 
@@ -26,7 +26,7 @@ def rotulo_base(base_id):
 def legenda_mes_atual(base_id):
     competencia = bases[bases["id"] == base_id].iloc[0]["competencia"]
     if competencia is None:
-        st.caption("⚠️ Mês de referência atual: não definido")
+        st.caption("Mês de referência atual: não definido")
     else:
         st.caption(f"Mês de referência atual: {nome_competencia(competencia)}")
 
@@ -35,7 +35,7 @@ tabela = pd.DataFrame(
     {
         "Relatório": bases["nome_da_base"],
         "Mês de referência": bases["competencia"].apply(
-            lambda c: nome_competencia(c) if c is not None else "⚠️ não definido"
+            lambda c: nome_competencia(c) if c is not None else "Não definido"
         ),
         "Importado em": pd.to_datetime(bases["criado_em"], utc=True)
         .dt.tz_convert("America/Sao_Paulo")
@@ -53,7 +53,7 @@ st.dataframe(
 sem_mes = bases[bases["competencia"].isna()]
 if not sem_mes.empty:
     st.warning(
-        f"{len(sem_mes)} relatório(s) sem mês de referência. Eles não aparecem no Painel nem na Evolução "
+        f"{len(sem_mes)} relatório(s) sem mês de referência. Eles não aparecem no Painel de efetividade nem nos Relatórios de evolução "
         "até você definir o mês abaixo."
     )
 
@@ -79,7 +79,7 @@ with col_mes:
         ano = c2.number_input(
             "Ano", min_value=2020, max_value=2100, value=padrao.year, step=1, key=f"ger_ano_{base_id}"
         )
-        btn_mes = st.form_submit_button("💾 Salvar mês")
+        btn_mes = st.form_submit_button("Salvar mês", icon=":material/save:")
 
     if btn_mes:
         nova = datetime.date(int(ano), int(mes), 1)
@@ -99,7 +99,7 @@ with col_excluir:
     with st.form("form_exclusao", clear_on_submit=True):
         base_del = st.selectbox("Relatório", bases["id"].tolist(), format_func=rotulo_base)
         confirmar = st.checkbox("Confirmo que quero apagar este relatório e todas as suas linhas")
-        btn_del = st.form_submit_button("🗑️ Apagar relatório")
+        btn_del = st.form_submit_button("Apagar relatório", icon=":material/delete:")
 
     if btn_del:
         if not confirmar:

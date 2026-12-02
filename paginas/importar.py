@@ -47,7 +47,7 @@ def erro_competencia_existente(competencia):
     if not mesmo_mes.empty or nome in set(bases["nome_da_base"]):
         return (
             f"Já existe um relatório de {nome}. "
-            "Para reimportar, exclua o antigo em Gerenciar relatórios."
+            "Para reimportar, exclua o antigo em Gerenciador de bases."
         )
     return None
 
@@ -61,7 +61,7 @@ def salvar_e_avisar(competencia, df):
     try:
         salvar_base(nome, competencia, df)
     except IntegrityError:
-        st.error(f"Já existe um relatório chamado '{nome}'. Exclua o antigo em Gerenciar relatórios.")
+        st.error(f"Já existe um relatório chamado '{nome}'. Exclua o antigo em Gerenciador de bases.")
         return False
     st.session_state["mensagem_sucesso"] = f"Relatório de {nome} salvo com sucesso!"
     return True
@@ -78,7 +78,7 @@ def render_previa_cruzamento(previa):
         dados = por_status.get(status, {"count": 0, "sum": 0.0})
         return int(dados["count"]), float(dados["sum"])
 
-    st.subheader(f"🔎 Prévia do cruzamento: {nome}")
+    st.subheader(f"Prévia do cruzamento: {nome}")
     st.caption(
         "Confira os números antes de salvar. A base é o arquivo do início do mês; "
         "o status vem do arquivo final, buscando pelo CPF."
@@ -125,10 +125,11 @@ def render_previa_cruzamento(previa):
         )
 
     b1, b2, b3 = st.columns([1, 1, 2])
-    salvar = b1.button("✅ Confirmar e salvar", type="primary", key="btn_confirmar_cruzamento")
-    cancelar = b2.button("✖️ Cancelar", key="btn_cancelar_cruzamento")
+    salvar = b1.button("Confirmar e salvar", icon=":material/check:", type="primary", key="btn_confirmar_cruzamento")
+    cancelar = b2.button("Cancelar", icon=":material/close:", key="btn_cancelar_cruzamento")
     b3.download_button(
-        "📥 Baixar planilha cruzada (conferência)",
+        "Baixar planilha cruzada (conferência)",
+        icon=":material/download:",
         data=to_excel(resultado[COLUNAS_SISTEMA], {"Conferencia": resultado}),
         file_name=f"Efetividade {nome}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -153,7 +154,7 @@ def importar_cruzamento():
         arquivo_final = st.file_uploader(
             "Arquivo de status final (aprovado e recusado)", type=["csv", "xlsx"]
         )
-        btn_cruzar = st.form_submit_button("🔄 Cruzar arquivos", type="primary")
+        btn_cruzar = st.form_submit_button("Cruzar arquivos", icon=":material/sync_alt:", type="primary")
 
     if not btn_cruzar:
         return
@@ -191,7 +192,7 @@ def importar_planilha_pronta():
     with st.form("form_importacao"):
         competencia = campos_competencia("pronta")
         uploaded_file = st.file_uploader("Planilha (.xlsx)", type=["xlsx"])
-        btn_salvar = st.form_submit_button("📥 Salvar no Banco", type="primary")
+        btn_salvar = st.form_submit_button("Salvar no banco", icon=":material/save:", type="primary")
 
     if not btn_salvar:
         return
@@ -224,7 +225,7 @@ def importar_planilha_pronta():
         st.switch_page("paginas/painel.py")
 
 
-st.title("📥 Importar relatório")
+st.title("Importar relatório")
 
 if "previa_cruzamento" in st.session_state:
     render_previa_cruzamento(st.session_state["previa_cruzamento"])

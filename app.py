@@ -9,7 +9,7 @@ from db import inicializar_banco, ler_secret
 # --- 1. CONFIGURAÇÃO VISUAL ---
 st.set_page_config(
     page_title="Efetividade das Vendas - Sath",
-    page_icon="📊",
+    page_icon=":material/insights:",
     layout="wide",
 )
 
@@ -67,10 +67,10 @@ st.logo("https://cdn-icons-png.flaticon.com/512/2704/2704027.png")
 
 navegacao = st.navigation(
     [
-        st.Page("paginas/painel.py", title="Painel do mês", icon="📊", default=True),
-        st.Page("paginas/evolucao.py", title="Evolução", icon="📈"),
-        st.Page("paginas/importar.py", title="Importar", icon="📥"),
-        st.Page("paginas/gerenciar.py", title="Gerenciar relatórios", icon="🗂️"),
+        st.Page("paginas/painel.py", title="Painel de efetividade", icon=":material/dashboard:", default=True),
+        st.Page("paginas/evolucao.py", title="Relatórios de evolução", icon=":material/trending_up:"),
+        st.Page("paginas/importar.py", title="Importar", icon=":material/upload_file:"),
+        st.Page("paginas/gerenciar.py", title="Gerenciador de bases", icon=":material/database:"),
     ]
 )
 

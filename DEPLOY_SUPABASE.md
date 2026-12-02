@@ -40,6 +40,6 @@ Na primeira execucao, o app cria automaticamente:
 - `bases_relatorios`: cadastro de cada relatorio importado.
 - `vendas_relatorios`: linhas processadas das planilhas.
 
-A coluna `competencia` (mes/ano do relatorio) e adicionada automaticamente em bancos antigos. Na primeira execucao o app tenta preencher a competencia das bases existentes pelo nome (ex: "Novembro 2026", "Nov/2026", "11/2026"); as que nao forem reconhecidas aparecem como "nao definido" na pagina Gerenciar relatorios, onde o mes pode ser ajustado.
+A coluna `competencia` (mes/ano do relatorio) e adicionada automaticamente em bancos antigos. Na primeira execucao o app tenta preencher a competencia das bases existentes pelo nome (ex: "Novembro 2026", "Nov/2026", "11/2026"); as que nao forem reconhecidas aparecem como "nao definido" na pagina Gerenciador de bases, onde o mes pode ser ajustado.
 
 As exclusoes usam chave estrangeira com `ON DELETE CASCADE`: apagar uma base remove tambem as vendas relacionadas.

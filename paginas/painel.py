@@ -1,4 +1,4 @@
-"""Painel do mês: escolhe Ano/Mês e mostra o dashboard daquele relatório."""
+"""Painel de efetividade: escolhe Ano/Mês e mostra o dashboard daquele relatório."""
 
 import streamlit as st
 
@@ -28,7 +28,8 @@ def render_dashboard(base_id, nome_base, produto):
         col3.metric("Em Andamento", f"{(total_and / total_vol * 100):.2f}%", f"R$ {total_and:,.2f}", delta_color="off")
         col4.metric("Recusado", f"{(total_rec / total_vol * 100):.2f}%", f"R$ {total_rec:,.2f}", delta_color="inverse")
         col5.download_button(
-            "📥 Baixar Excel",
+            "Baixar Excel",
+            icon=":material/download:",
             data=to_excel(df_dash),
             file_name=f"{nome_base}_{produto}.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -37,7 +38,7 @@ def render_dashboard(base_id, nome_base, produto):
 
     st.divider()
 
-    st.subheader("📊 Por Equipe")
+    st.subheader("Por equipe")
     df_dash = adicionar_percentuais(df_dash)
     df_dash["% Repr. Empresa"] = (df_dash["Volume"] / total_vol * 100).fillna(0) if total_vol else 0.0
 
@@ -50,7 +51,7 @@ def render_dashboard(base_id, nome_base, produto):
     )
 
     st.divider()
-    st.subheader("👤 Detalhe por Consultor")
+    st.subheader("Detalhe por consultor")
 
     df_cons = adicionar_percentuais(buscar_dashboard_por_consultor(base_id, produto))
 
@@ -75,18 +76,18 @@ def pagina_painel():
     bases = listar_bases()
 
     if bases.empty:
-        st.title("📊 Painel do mês")
+        st.title("Efetividade das Vendas")
         st.info("Nenhum relatório importado ainda.")
-        st.page_link("paginas/importar.py", label="Importar o primeiro relatório", icon="📥")
+        st.page_link("paginas/importar.py", label="Importar o primeiro relatório", icon=":material/upload_file:")
         return
 
     com_mes = bases[bases["competencia"].notna()]
     sem_mes = bases[bases["competencia"].isna()]
 
     if com_mes.empty:
-        st.title("📊 Painel do mês")
-        st.warning("Nenhum relatório tem mês/ano definido. Defina na página Gerenciar relatórios.")
-        st.page_link("paginas/gerenciar.py", label="Gerenciar relatórios", icon="🗂️")
+        st.title("Efetividade das Vendas")
+        st.warning("Nenhum relatório tem mês/ano definido. Defina na página Gerenciador de bases.")
+        st.page_link("paginas/gerenciar.py", label="Gerenciador de bases", icon=":material/database:")
         return
 
     st.title("Efetividade das Vendas")
@@ -96,13 +97,13 @@ def pagina_painel():
 
     if not sem_mes.empty:
         st.caption(
-            f"⚠️ {len(sem_mes)} relatório(s) sem mês definido não aparecem aqui: "
+            f"{len(sem_mes)} relatório(s) sem mês definido não aparecem aqui: "
             + ", ".join(sem_mes["nome_da_base"])
-            + ". Ajuste em Gerenciar relatórios."
+            + ". Ajuste em Gerenciador de bases."
         )
 
     meses = sorted({c.month for c in com_mes["competencia"] if c.year == ano})
-    rotulos = [f"📁 {MESES[m - 1]}" for m in meses]
+    rotulos = [MESES[m - 1] for m in meses]
 
     # on_change="rerun" deixa as abas "preguiçosas": só a aba aberta consulta o banco.
     abas_meses = st.tabs(rotulos, default=rotulos[-1], key=f"painel_mes_{ano}", on_change="rerun")
@@ -135,7 +136,7 @@ def render_mes(com_mes, ano, mes):
         return
 
     abas_produtos = st.tabs(
-        [f"📦 {p}" for p in produtos], key=f"painel_produto_{base['id']}", on_change="rerun"
+        list(produtos), key=f"painel_produto_{base['id']}", on_change="rerun"
     )
     for aba, produto in zip(abas_produtos, produtos):
         if aba.open:

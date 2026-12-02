@@ -62,7 +62,7 @@ def tabela_por_mes(agrupado, coluna_linha, ordem_meses, valor="% Efetividade"):
     st.dataframe(estilo, use_container_width=True)
 
 
-st.title("📈 Evolução")
+st.title("Relatórios de evolução")
 
 produtos = listar_produtos_com_competencia()
 if not produtos:
