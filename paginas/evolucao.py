@@ -5,13 +5,19 @@ import pandas as pd
 import streamlit as st
 
 from db import buscar_evolucao, listar_produtos_com_competencia
-from paginas.comum import FORMATO_PCT, FORMATO_REAIS, adicionar_percentuais
+from paginas.comum import (
+    FORMATO_PCT,
+    FORMATO_REAIS,
+    PALETA_SERIES_CLARO,
+    adicionar_percentuais,
+    mapa_cores_efetividade,
+    paleta_series,
+)
 from processamento import nome_competencia, rotulo_curto_competencia
 
 
-# Paleta categórica em ordem fixa (cor acompanha a série, nunca a posição no ranking).
-PALETA = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
-MAX_SERIES = len(PALETA)
+# Cores em ordem fixa (a cor acompanha a série, nunca a posição no ranking).
+MAX_SERIES = len(PALETA_SERIES_CLARO)
 SOMAS = ["Volume", "Concluido", "EmAndamento", "Recusado"]
 
 
@@ -24,6 +30,7 @@ def agrupar(df, colunas):
 
 def grafico_efetividade(dados, coluna_serie, ordem_meses, series=None):
     """Linha de % efetividade por mês. `series` fixa a ordem das cores."""
+    paleta = paleta_series()
     base = alt.Chart(dados).encode(
         x=alt.X("Mês:N", sort=ordem_meses, title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y("% Efetividade:Q", title="Efetividade (%)", scale=alt.Scale(zero=True)),
@@ -39,14 +46,14 @@ def grafico_efetividade(dados, coluna_serie, ordem_meses, series=None):
     if coluna_serie:
         cor = alt.Color(
             f"{coluna_serie}:N",
-            scale=alt.Scale(domain=series, range=PALETA[: len(series)]),
+            scale=alt.Scale(domain=series, range=paleta[: len(series)]),
             legend=alt.Legend(title=None, orient="top"),
         )
         linhas = base.mark_line(strokeWidth=2).encode(color=cor)
         pontos = base.mark_point(filled=True, size=70).encode(color=cor)
     else:
-        linhas = base.mark_line(strokeWidth=2, color=PALETA[0])
-        pontos = base.mark_point(filled=True, size=70, color=PALETA[0])
+        linhas = base.mark_line(strokeWidth=2, color=paleta[0])
+        pontos = base.mark_point(filled=True, size=70, color=paleta[0])
 
     st.altair_chart((linhas + pontos).properties(height=320), use_container_width=True)
 
@@ -58,7 +65,7 @@ def tabela_por_mes(agrupado, coluna_linha, ordem_meses, valor="% Efetividade"):
     formato = FORMATO_PCT if valor.startswith("%") else FORMATO_REAIS
     estilo = pivot.style.format(formato, na_rep="—")
     if valor.startswith("%"):
-        estilo = estilo.background_gradient(cmap="Greens", axis=None)
+        estilo = estilo.background_gradient(cmap=mapa_cores_efetividade(), axis=None)
     st.dataframe(estilo, use_container_width=True)
 
 
