@@ -3,27 +3,6 @@
 import io
 
 import pandas as pd
-import streamlit as st
-from matplotlib.colors import LinearSegmentedColormap
-
-
-# Cores das séries dos gráficos (ordem fixa; validadas para daltonismo e contraste).
-PALETA_SERIES_CLARO = ["#2C00FA", "#BAAA2F", "#ee7fac", "#008a17"]
-PALETA_SERIES_ESCURO = ["#7B68FF", "#B0A030", "#e24d8b", "#0aac23"]
-
-
-def modo_escuro():
-    return st.context.theme.type == "dark"
-
-
-def paleta_series():
-    return PALETA_SERIES_ESCURO if modo_escuro() else PALETA_SERIES_CLARO
-
-
-def mapa_cores_efetividade():
-    """Degradê de uma cor só (da marca) para destacar a % de efetividade nas tabelas."""
-    cores = ["#2A2639", "#7B68FF"] if modo_escuro() else ["#F3F1FA", "#2C00FA"]
-    return LinearSegmentedColormap.from_list("sath_efetividade", cores)
 
 
 FORMATO_REAIS = "R$ {:,.2f}"

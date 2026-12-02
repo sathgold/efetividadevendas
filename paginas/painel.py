@@ -8,7 +8,7 @@ from db import (
     listar_bases,
     listar_produtos_da_base,
 )
-from paginas.comum import adicionar_percentuais, formatos_presentes, mapa_cores_efetividade, to_excel
+from paginas.comum import adicionar_percentuais, formatos_presentes, to_excel
 from processamento import MESES, nome_competencia
 
 
@@ -45,7 +45,7 @@ def render_dashboard(base_id, nome_base, produto):
     st.dataframe(
         df_dash.sort_values("Volume", ascending=False)
         .style.format(formatos_presentes(df_dash))
-        .background_gradient(subset=["% Efetividade"], cmap=mapa_cores_efetividade()),
+        .background_gradient(subset=["% Efetividade"], cmap="Greens"),
         use_container_width=True,
         hide_index=True,
     )

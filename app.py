@@ -23,19 +23,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# No modo escuro a cor principal é o amarelo da marca: o texto dos botões principais
-# precisa ser escuro (o Streamlit sempre usa branco, que some no amarelo).
-if st.context.theme.type == "dark":
-    st.markdown(
-        """
-        <style>
-            button[data-testid^="stBaseButton-primary"],
-            button[data-testid^="stBaseButton-primary"] * {color: #1C1A27 !important;}
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
 
 # --- 2. SEGURANÇA ---
 def autenticar_usuario():
