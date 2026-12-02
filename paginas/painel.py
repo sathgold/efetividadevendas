@@ -89,7 +89,7 @@ def pagina_painel():
         st.page_link("paginas/gerenciar.py", label="Gerenciar relatórios", icon="🗂️")
         return
 
-    st.title("🚀 Relatório Multi-Bases")
+    st.title("Efetividade das Vendas")
 
     anos = sorted({c.year for c in com_mes["competencia"]})
     ano = st.segmented_control("Ano", anos, default=anos[-1], key="painel_ano") or anos[-1]

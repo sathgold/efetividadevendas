@@ -8,7 +8,7 @@ from db import inicializar_banco, ler_secret
 
 # --- 1. CONFIGURAÇÃO VISUAL ---
 st.set_page_config(
-    page_title="Sath Analytics - Multi-Bases",
+    page_title="Efetividade das Vendas - Sath",
     page_icon="📊",
     layout="wide",
 )
