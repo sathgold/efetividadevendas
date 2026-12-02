@@ -4,5 +4,6 @@ openpyxl
 matplotlib
 xlsxwriter
 sqlalchemy
-psycopg2-binary
+psycopg
+psycopg-binary
 altair
